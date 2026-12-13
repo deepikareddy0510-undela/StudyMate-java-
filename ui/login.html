@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate | Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: #f4eee4;
+            color: #493b2d;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+            background: #fffaf2;
+            border-radius: 28px;
+            box-shadow: 0 18px 55px #6e52331c;
+        }
+
+        .study-panel {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .study-photo {
+            display: block;
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 22px;
+            margin-bottom: 24px;
+        }
+
+        .study-panel h2 {
+            color: #795638;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .study-panel p {
+            color: #887966;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .auth-container {
+            grid-column: 2;
+            grid-row: 1;
+            width: 100%;
+            padding: 38px 32px;
+            background: #ffffff;
+            border: 1px solid #eee2d1;
+            border-radius: 23px;
+        }
+
+        .logo {
+            color: #795638;
+            text-align: center;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #b68b57;
+        }
+
+        .subtitle {
+            color: #93816d;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #5e4935;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e4d7c5;
+            border-radius: 10px;
+            background: #fdfaf5;
+            color: #493b2d;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #a98256;
+            box-shadow: 0 0 0 3px #eee1cf;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #805b38;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px;
+            width: auto;
+            margin: 0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: #806044;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #63482f;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #8b7a68;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #805b38;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: #aa967e;
+        }
+
+        @media (max-width: 760px) {
+            .page {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 20px;
+            }
+
+            .study-panel {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .auth-container {
+                grid-column: 1;
+                grid-row: 2;
+                padding: 28px 22px;
+            }
+
+            .study-photo {
+                height: 220px;
+            }
+
+            .study-panel h2,
+            .study-panel p {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+
+        <section class="study-panel">
+            <img
+                class="study-photo"
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85"
+                alt="Warm, aesthetic study desk">
+
+            <h2>Your goals are worth showing up for.</h2>
+            <p>
+                Welcome back to your study space. Stay focused,
+                organize your learning, and take one step closer
+                to your dreams every day.
+            </p>
+        </section>
+
+        <section class="auth-container">
+            <h1 class="logo">StudyMate <span>✦</span></h1>
+
+            <p class="subtitle">
+                Welcome back! Continue your learning journey.
+            </p>
+
+            <form action="../login" method="post">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Log In →
+                </button>
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="register.html">Create an account</a>
+            </p>
+
+            <p class="note">Your learning journey continues here ♡</p>
+        </section>
+
+    </main>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+</body>
+</html>
